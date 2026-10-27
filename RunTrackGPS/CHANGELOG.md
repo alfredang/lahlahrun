@@ -1,5 +1,9 @@
 # Changelog
 
+## [1.10] - 2026-10-28
+
+- Redesigned All Time stats in Run History: distance, time, average pace and calories now sit in clear, colour-coded tiles.
+
 ## [1.9] - 2026-10-06
 
 - Fixes voice coaching going silent when Google Maps is used alongside a run (and staying silent after it is closed).

@@ -72,32 +72,68 @@ struct HistoryView: View {
     /// total distance (Nike Run Club-style), not a mean of per-run paces.
     private var overallStatsCard: some View {
         let stats = viewModel.overallStats
-        return VStack(alignment: .leading, spacing: 12) {
-            Text("All Time · \(stats.totalRuns) \(stats.totalRuns == 1 ? "run" : "runs")")
-                .font(.subheadline.bold())
-                .foregroundStyle(Theme.inkSecondary)
-            HStack {
-                overallStat(value: PaceCalculator.formatKm(stats.totalDistanceMeters),
+        let columns = [GridItem(.flexible(), spacing: 12), GridItem(.flexible(), spacing: 12)]
+        return VStack(spacing: 14) {
+            HStack(spacing: 6) {
+                Image(systemName: "chart.bar.fill")
+                    .foregroundStyle(Theme.accent)
+                Text("All Time")
+                    .foregroundStyle(Theme.ink)
+                Text("· \(stats.totalRuns) \(stats.totalRuns == 1 ? "run" : "runs")")
+                    .foregroundStyle(Theme.inkSecondary)
+            }
+            .font(.subheadline.bold())
+            .frame(maxWidth: .infinity)
+
+            LazyVGrid(columns: columns, spacing: 12) {
+                overallStat(icon: "arrow.left.and.right",
+                            tint: Theme.info,
+                            value: PaceCalculator.formatKm(stats.totalDistanceMeters),
                             label: "Distance")
-                Spacer()
-                overallStat(value: PaceCalculator.formatTime(stats.totalTime),
+                overallStat(icon: "clock.fill",
+                            tint: Theme.accent,
+                            value: PaceCalculator.formatTime(stats.totalTime),
                             label: "Time")
-                Spacer()
-                overallStat(value: PaceCalculator.format(secPerKm: stats.overallPaceSecPerKm),
+                overallStat(icon: "speedometer",
+                            tint: Theme.success,
+                            value: PaceCalculator.format(secPerKm: stats.overallPaceSecPerKm),
                             label: "Avg Pace")
-                Spacer()
-                overallStat(value: PaceCalculator.formatCalories(stats.totalCalories),
+                overallStat(icon: "flame.fill",
+                            tint: Theme.warning,
+                            value: PaceCalculator.formatCalories(stats.totalCalories),
                             label: "Calories")
             }
         }
         .cardStyle()
     }
 
-    private func overallStat(value: String, label: String) -> some View {
-        VStack(alignment: .leading, spacing: 2) {
-            Text(value).font(.headline.monospacedDigit()).foregroundStyle(Theme.ink)
-            Text(label).font(.caption).foregroundStyle(Theme.inkSecondary)
+    /// One colored KPI tile: icon, big centered value, label underneath.
+    private func overallStat(icon: String, tint: Color, value: String, label: String) -> some View {
+        VStack(spacing: 6) {
+            Image(systemName: icon)
+                .font(.system(size: 18, weight: .semibold))
+                .foregroundStyle(tint)
+                .accessibilityHidden(true)
+            Text(value)
+                .font(.title3.bold().monospacedDigit())
+                .foregroundStyle(Theme.ink)
+                .lineLimit(1)
+                .minimumScaleFactor(0.6)
+            Text(label.uppercased())
+                .font(.caption2.bold())
+                .tracking(0.6)
+                .foregroundStyle(tint)
         }
+        .multilineTextAlignment(.center)
+        .frame(maxWidth: .infinity, minHeight: 96)
+        .padding(.vertical, 10)
+        .padding(.horizontal, 8)
+        .background(tint.opacity(0.12),
+                    in: RoundedRectangle(cornerRadius: 14, style: .continuous))
+        .overlay(RoundedRectangle(cornerRadius: 14, style: .continuous)
+            .strokeBorder(tint.opacity(0.25), lineWidth: 1))
+        .accessibilityElement(children: .combine)
+        .accessibilityLabel("\(label): \(value)")
     }
 
     // MARK: - Trophies (personal records)
