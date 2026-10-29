@@ -217,12 +217,49 @@ final class RunViewModel: ObservableObject {
         }
     }
 
-    var overallStats: OverallStats {
-        OverallStats(
-            totalRuns: pastRuns.count,
-            totalDistanceMeters: pastRuns.reduce(0) { $0 + $1.distanceMeters },
-            totalTime: pastRuns.reduce(0) { $0 + $1.elapsedTime },
-            totalCalories: pastRuns.reduce(0) { $0 + ($1.caloriesBurned ?? 0) })
+    /// Time window for the History stats card. Week and month are rolling
+    /// windows ending now (last 7 days / last calendar month), not calendar weeks.
+    enum StatsPeriod: String, CaseIterable, Identifiable {
+        case week = "Week"
+        case month = "Month"
+        case allTime = "All Time"
+
+        var id: Self { self }
+
+        /// Human-readable heading for the stats card.
+        var title: String {
+            switch self {
+            case .week: return "Last 7 Days"
+            case .month: return "Last Month"
+            case .allTime: return "All Time"
+            }
+        }
+
+        /// Earliest run date included, or nil for no lower bound.
+        func startDate(now: Date = Date(), calendar: Calendar = .current) -> Date? {
+            switch self {
+            case .week: return calendar.date(byAdding: .day, value: -7, to: now)
+            case .month: return calendar.date(byAdding: .month, value: -1, to: now)
+            case .allTime: return nil
+            }
+        }
+    }
+
+    var overallStats: OverallStats { stats(for: .allTime) }
+
+    func stats(for period: StatsPeriod) -> OverallStats {
+        var runs = pastRuns
+        if let start = period.startDate() {
+            runs = runs.filter { run in
+                guard let date = run.endTime ?? run.startTime else { return false }
+                return date >= start
+            }
+        }
+        return OverallStats(
+            totalRuns: runs.count,
+            totalDistanceMeters: runs.reduce(0) { $0 + $1.distanceMeters },
+            totalTime: runs.reduce(0) { $0 + $1.elapsedTime },
+            totalCalories: runs.reduce(0) { $0 + ($1.caloriesBurned ?? 0) })
     }
 
     // MARK: - Personal records (trophies)

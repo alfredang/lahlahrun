@@ -9,6 +9,10 @@ struct HistoryView: View {
     /// *tab* sets this to false (there is nothing to dismiss).
     var showsDoneButton = true
 
+    /// Which window the stats card summarises. Persisted so the History tab
+    /// reopens on the runner's last choice.
+    @AppStorage("historyStatsPeriod") private var statsPeriod: RunViewModel.StatsPeriod = .allTime
+
     var body: some View {
         NavigationStack {
             Group {
@@ -68,16 +72,24 @@ struct HistoryView: View {
 
     // MARK: - Overall stats
 
-    /// Lifetime totals across all saved runs. The average pace here is total time ÷
-    /// total distance (Nike Run Club-style), not a mean of per-run paces.
+    /// Totals for the selected period (last 7 days, last month or all time). The
+    /// average pace here is total time ÷ total distance (Nike Run Club-style), not
+    /// a mean of per-run paces.
     private var overallStatsCard: some View {
-        let stats = viewModel.overallStats
+        let stats = viewModel.stats(for: statsPeriod)
         let columns = [GridItem(.flexible(), spacing: 12), GridItem(.flexible(), spacing: 12)]
         return VStack(spacing: 14) {
+            Picker("Period", selection: $statsPeriod) {
+                ForEach(RunViewModel.StatsPeriod.allCases) { period in
+                    Text(period.rawValue).tag(period)
+                }
+            }
+            .pickerStyle(.segmented)
+
             HStack(spacing: 6) {
                 Image(systemName: "chart.bar.fill")
                     .foregroundStyle(Theme.accent)
-                Text("All Time")
+                Text(statsPeriod.title)
                     .foregroundStyle(Theme.ink)
                 Text("· \(stats.totalRuns) \(stats.totalRuns == 1 ? "run" : "runs")")
                     .foregroundStyle(Theme.inkSecondary)

@@ -1,5 +1,9 @@
 # Changelog
 
+## [1.11] - 2026-10-29
+
+- Run History stats now have Week, Month and All Time tabs, so you can see your distance, time, average pace and calories for the last 7 days and the last month as well as overall.
+
 ## [1.10] - 2026-10-28
 
 - Redesigned All Time stats in Run History: distance, time, average pace and calories now sit in clear, colour-coded tiles.
