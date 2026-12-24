@@ -1,6 +1,6 @@
 <div align="center">
 
-# 🏃 RunTrack GPS
+# 🏃 LahLah Run
 
 [![Platform](https://img.shields.io/badge/Platform-iOS%2016%2B-blue?logo=apple)](https://www.apple.com/ios/)
 [![Swift](https://img.shields.io/badge/Swift-5-orange?logo=swift&logoColor=white)](https://swift.org)
@@ -11,9 +11,7 @@
 
 **A clean, lightweight native iOS running app — track your run by GPS, watch your route draw live, and reach your distance goal with voice feedback.**
 
-📲 **Now live on the App Store — [Download RunTrack GPS](https://apps.apple.com/us/app/runtrack-gps/id6779956150)**
-
-[![RunTrack GPS on the App Store](RunTrackGPS/screenshots/appstore-listing.png)](https://apps.apple.com/us/app/runtrack-gps/id6779956150)
+📲 **Now live on the App Store — [Download LahLah Run](https://apps.apple.com/us/app/runtrack-gps/id6779956150)**
 
 </div>
 
@@ -25,7 +23,7 @@
 
 ## About
 
-RunTrack GPS is a focused outdoor running tracker built entirely with **Swift + SwiftUI** and an **MVVM** architecture. Choose a distance goal, start running, and the app tracks your distance, pace, time, and calories in real time while drawing your route on a live map — even with the screen locked.
+LahLah Run is a focused outdoor running tracker built entirely with **Swift + SwiftUI** and an **MVVM** architecture. Choose a distance goal, start running, and the app tracks your distance, pace, time, and calories in real time while drawing your route on a live map — even with the screen locked.
 
 ### Key Features
 
@@ -45,7 +43,7 @@ RunTrack GPS is a focused outdoor running tracker built entirely with **Swift + 
 - 🌙 **Background tracking** — GPS, timer, and spoken feedback keep running when the screen is locked
 - 📊 **On-device history** — every run saved locally (distance, time, pace, calories, date), with lifetime totals, run details, and *Run It Again*
 - 🏆 **Personal-record trophies** — the fastest-pace and longest-distance runs are marked with a trophy right in the history list
-- 🎨 Warm light-grey theme, large typography, large touch targets
+- 🎨 LahLah look: warm paper, dark ink, ember accent, large typography, large touch targets
 
 ## Tech Stack
 
@@ -92,7 +90,7 @@ detects goal completion, and drives navigation. Views are thin and observe only 
 ## Project Structure
 
 ```
-runningapp/
+lahlahrun/
 └── RunTrackGPS/
     ├── project.yml                 # XcodeGen project definition
     ├── RunTrackGPS/
@@ -120,8 +118,8 @@ runningapp/
 ### Build & Run
 
 ```bash
-git clone https://github.com/alfredang/runningapp.git
-cd runningapp/RunTrackGPS
+git clone https://github.com/alfredang/lahlahrun.git
+cd lahlahrun/RunTrackGPS
 
 # Generate the Xcode project from project.yml
 xcodegen generate

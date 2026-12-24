@@ -904,7 +904,7 @@ enum RunAlert: Identifiable {
     var message: String {
         switch self {
         case .locationDenied:
-            return "RunTrack GPS needs location access to track your run. Please enable it in Settings."
+            return "LahLah Run needs location access to track your run. Please enable it in Settings."
         case .invalidGoal:
             return "Please enter a distance between 0 and 500 km."
         case .noLocationFix:

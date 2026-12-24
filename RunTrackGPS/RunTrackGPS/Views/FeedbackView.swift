@@ -19,7 +19,7 @@ struct FeedbackView: View {
         NavigationStack {
             ScrollView {
                 VStack(alignment: .leading, spacing: 20) {
-                    Text("We'd love your feedback on RunTrack GPS. Send it over WhatsApp and we'll get back to you.")
+                    Text("We'd love your feedback on LahLah Run. Send it over WhatsApp and we'll get back to you.")
                         .font(.subheadline)
                         .foregroundStyle(.secondary)
 
@@ -29,7 +29,7 @@ struct FeedbackView: View {
                         TextField("e.g. Feature request", text: $title)
                             .focused($fieldFocused)
                             .padding(14)
-                            .background(Color(.secondarySystemBackground),
+                            .background(Theme.card,
                                         in: RoundedRectangle(cornerRadius: 12))
                     }
 
@@ -49,7 +49,7 @@ struct FeedbackView: View {
                                 .frame(minHeight: 160)
                                 .padding(8)
                         }
-                        .background(Color(.secondarySystemBackground),
+                        .background(Theme.card,
                                     in: RoundedRectangle(cornerRadius: 12))
                     }
 

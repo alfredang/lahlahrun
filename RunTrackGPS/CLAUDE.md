@@ -4,7 +4,8 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## Project
 
-RunTrack GPS — a native iOS running app (Swift + SwiftUI, MVVM) that tracks outdoor runs by GPS,
+LahLah Run (called RunTrack GPS until 1.11; the bundle id, Xcode target and `UserDefaults` keys keep the
+old name so updates and saved runs carry over) — a native iOS running app (Swift + SwiftUI, MVVM) that tracks outdoor runs by GPS,
 draws the route live on a map, supports preset/custom distance goals, voice commands, voice
 feedback, and background tracking. Deployment target **iOS 16**.
 
@@ -149,9 +150,11 @@ and calls `onDidReleaseMicrophone` when it stops, so the coaching category gets 
 
 - New design/UI work should follow the project's `mobile-ios-design` skill (`.claude/skills/`):
   Apple HIG, SF Symbols, semantic colors, Dynamic Type, dark mode.
-- **Theme**: the app commits to a single **warm light-grey** look and forces `.preferredColorScheme(.light)`
+- **Theme**: the app commits to a single **LahLah** look (warm paper, dark ink, ember accent; `LahLahMark` is the logo) and forces `.preferredColorScheme(.light)`
   in `RunTrackGPSApp` — it no longer follows the system dark mode. Use `Theme` (`Utilities/Theme.swift`)
   for all colors and the `.cardStyle()` / `.canvasBackground()` modifiers for surfaces; do **not**
   reintroduce `Color(.systemBackground)` / `Color(.secondarySystemBackground)`, which is what made
   every screen black in dark mode.
+- **Icons**: `python3 scripts/make_app_icon.py [android-repo]` renders the iOS, Android and Play icons from one
+  geometry. Do not use SF Symbols in the app icon (Apple's licence forbids it).
 - Large typography and ≥56pt touch targets — match this when adding views.

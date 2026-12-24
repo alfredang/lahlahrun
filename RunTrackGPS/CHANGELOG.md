@@ -1,5 +1,11 @@
 # Changelog
 
+## [1.12] - 2026-12-25
+
+- RunTrack GPS is now LahLah Run, with a new icon and the LahLah look: warm paper, dark ink and an ember accent.
+- New links to the Privacy Policy and Terms of Use on the About tab.
+- Your runs, saved places and settings carry over.
+
 ## [1.11] - 2026-10-29
 
 - Run History stats now have Week, Month and All Time tabs, so you can see your distance, time, average pace and calories for the last 7 days and the last month as well as overall.

@@ -117,7 +117,7 @@ struct DestinationsView: View {
             Text("No destinations yet")
                 .font(.title3.bold())
                 .foregroundStyle(Theme.ink)
-            Text("Save places you run to — like Home or the park — and RunTrack GPS will show you the shortest route there.")
+            Text("Save places you run to — like Home or the park — and LahLah Run will show you the shortest route there.")
                 .font(.subheadline)
                 .foregroundStyle(Theme.inkSecondary)
                 .multilineTextAlignment(.center)

@@ -15,7 +15,7 @@ enum AccentTheme: String, CaseIterable, Identifiable {
 
     var displayName: String {
         switch self {
-        case .orange: return "Sunset"
+        case .orange: return "Ember"
         case .blue:   return "Ocean"
         case .green:  return "Forest"
         case .purple: return "Twilight"
@@ -26,7 +26,7 @@ enum AccentTheme: String, CaseIterable, Identifiable {
     /// The accent colour used for buttons, the tab bar tint, and the route line.
     var color: Color {
         switch self {
-        case .orange: return Color(red: 0.937, green: 0.404, blue: 0.157)   // #EF6728
+        case .orange: return Color(red: 0.91, green: 0.455, blue: 0.231)    // #E8743B
         case .blue:   return Color(red: 0.129, green: 0.451, blue: 0.886)   // #2173E2
         case .green:  return Color(red: 0.118, green: 0.612, blue: 0.365)   // #1E9C5D
         case .purple: return Color(red: 0.478, green: 0.318, blue: 0.859)   // #7A51DB

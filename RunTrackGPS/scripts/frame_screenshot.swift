@@ -1,4 +1,4 @@
-// Frames a raw device screenshot on a branded blue gradient with a caption,
+// Frames a raw device screenshot on LahLah warm paper with a caption,
 // output sized for App Store iPhone 6.9" (1320×2868). No alpha.
 // Usage: swift scripts/frame_screenshot.swift <input.png> <output.png> "Caption text"
 import AppKit
@@ -17,16 +17,16 @@ let cg = CGContext(data: nil, width: W, height: H, bitsPerComponent: 8, bytesPer
 NSGraphicsContext.saveGraphicsState()
 NSGraphicsContext.current = NSGraphicsContext(cgContext: cg, flipped: false)
 
-// Background gradient (navy → blue).
-let navy = NSColor(srgbRed: 0.05, green: 0.12, blue: 0.32, alpha: 1)
-let blue = NSColor(srgbRed: 0.16, green: 0.46, blue: 0.97, alpha: 1)
-NSGradient(starting: navy, ending: blue)!.draw(in: NSRect(x: 0, y: 0, width: S, height: HH), angle: -90)
+// Background: LahLah warm paper.
+let paperTop = NSColor(srgbRed: 0.985, green: 0.978, blue: 0.958, alpha: 1)
+let paperBottom = NSColor(srgbRed: 0.914, green: 0.902, blue: 0.867, alpha: 1)
+NSGradient(starting: paperTop, ending: paperBottom)!.draw(in: NSRect(x: 0, y: 0, width: S, height: HH), angle: -90)
 
 // Caption near the top.
 let para = NSMutableParagraphStyle(); para.alignment = .center
 let capAttrs: [NSAttributedString.Key: Any] = [
     .font: NSFont.systemFont(ofSize: 96, weight: .bold),
-    .foregroundColor: NSColor.white,
+    .foregroundColor: NSColor(srgbRed: 0.11, green: 0.106, blue: 0.098, alpha: 1),
     .paragraphStyle: para
 ]
 let capRect = NSRect(x: 80, y: HH - 360, width: S - 160, height: 240)
@@ -43,7 +43,7 @@ let frame = NSRect(x: x, y: y, width: targetW, height: targetH)
 
 cg.saveGState()
 cg.setShadow(offset: CGSize(width: 0, height: -24), blur: 60,
-             color: NSColor(white: 0, alpha: 0.45).cgColor)
+             color: NSColor(white: 0, alpha: 0.2).cgColor)
 let clip = NSBezierPath(roundedRect: frame, xRadius: 56, yRadius: 56)
 clip.addClip()
 shot.draw(in: frame)

@@ -20,10 +20,8 @@ struct AboutView: View {
                     // App card
                     VStack(alignment: .leading, spacing: 12) {
                         HStack(spacing: 12) {
-                            Image(systemName: "figure.run.circle.fill")
-                                .font(.system(size: 44))
-                                .foregroundStyle(Color.accentColor)
-                            Text("RunTrack GPS").font(.title2.bold())
+                            LahLahMark(size: 48)
+                            Text("LahLah Run").font(.title2.bold())
                         }
                         Text("Track your outdoor runs by GPS with a live route map, preset and custom "
                              + "distance goals, voice commands, spoken progress feedback, and calorie tracking.")
@@ -32,7 +30,7 @@ struct AboutView: View {
                     }
                     .padding(18)
                     .frame(maxWidth: .infinity, alignment: .leading)
-                    .background(Color(.secondarySystemBackground),
+                    .background(Theme.card,
                                 in: RoundedRectangle(cornerRadius: 18, style: .continuous))
 
                     // Developer card
@@ -47,9 +45,19 @@ struct AboutView: View {
                             Label("tertiaryinfotech.com", systemImage: "globe")
                         }
                         .padding(.vertical, 14)
+                        Divider()
+                        Link(destination: URL(string: "https://www.tertiaryinfotech.com/privacy")!) {
+                            Label("Privacy Policy", systemImage: "hand.raised")
+                        }
+                        .padding(.vertical, 14)
+                        Divider()
+                        Link(destination: URL(string: "https://www.tertiaryinfotech.com/terms")!) {
+                            Label("Terms of Use", systemImage: "doc.text")
+                        }
+                        .padding(.vertical, 14)
                     }
                     .padding(.horizontal, 16)
-                    .background(Color(.secondarySystemBackground),
+                    .background(Theme.card,
                                 in: RoundedRectangle(cornerRadius: 18, style: .continuous))
 
                     // Version
@@ -60,11 +68,12 @@ struct AboutView: View {
                     }
                     .padding(.horizontal, 16)
                     .padding(.vertical, 14)
-                    .background(Color(.secondarySystemBackground),
+                    .background(Theme.card,
                                 in: RoundedRectangle(cornerRadius: 18, style: .continuous))
                 }
                 .padding(20)
             }
+            .canvasBackground()
             .navigationTitle("About")
         }
     }

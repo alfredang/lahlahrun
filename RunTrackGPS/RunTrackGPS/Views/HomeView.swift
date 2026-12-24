@@ -77,10 +77,8 @@ struct HomeView: View {
 
     private var header: some View {
         VStack(spacing: 10) {
-            Image(systemName: "figure.run.circle.fill")
-                .font(.system(size: 60))
-                .foregroundStyle(Theme.accent)
-            Text("RunTrack GPS")
+            LahLahMark(size: 72)
+            Text("LahLah Run")
                 .font(.largeTitle.bold())
                 .foregroundStyle(Theme.ink)
             Text("Track your run. Reach your goal.")

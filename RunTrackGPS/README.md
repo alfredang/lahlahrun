@@ -1,4 +1,4 @@
-# RunTrack GPS
+# LahLah Run
 
 A simple, lightweight **native iOS running app** built with **Swift + SwiftUI** and an **MVVM**
 architecture. It tracks outdoor runs by GPS, draws your route live on a map, supports preset and

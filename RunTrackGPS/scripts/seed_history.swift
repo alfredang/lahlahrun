@@ -10,6 +10,7 @@ struct RunSession: Codable {
     var elapsedTime: TimeInterval
     var averagePaceSecPerKm: Double?
     var currentPaceSecPerKm: Double?
+    var caloriesBurned: Double
     var routeCoordinates: [Coordinate]
     var startTime: Date?
     var endTime: Date?
@@ -25,7 +26,7 @@ func run(km: Double, goalKm: Double, mins: Double, daysBack: Double, done: Bool)
     let secs = mins * 60
     let pace = secs / km
     return RunSession(id: UUID(), goalDistanceMeters: goalKm*1000, distanceMeters: dist,
-                      elapsedTime: secs, averagePaceSecPerKm: pace, currentPaceSecPerKm: pace,
+                      elapsedTime: secs, averagePaceSecPerKm: pace, currentPaceSecPerKm: pace, caloriesBurned: km * 58,
                       routeCoordinates: [], startTime: daysAgo(daysBack),
                       endTime: daysAgo(daysBack).addingTimeInterval(secs), isCompleted: done)
 }

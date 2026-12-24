@@ -5,7 +5,7 @@
 	<key>CFBundleDevelopmentRegion</key>
 	<string>$(DEVELOPMENT_LANGUAGE)</string>
 	<key>CFBundleDisplayName</key>
-	<string>RunTrack GPS</string>
+	<string>LahLah Run</string>
 	<key>CFBundleExecutable</key>
 	<string>$(EXECUTABLE_NAME)</string>
 	<key>CFBundleIdentifier</key>
@@ -53,7 +53,7 @@
 	     the process alive (so the synthesizer runs and reports success) but the audio is
 	     routed nowhere, which is why coaching was silent on a locked phone.
 	     This was briefly removed after an App Review 2.5.4 rejection, but removing it
-	     removed the feature. RunTrack now works like other GPS running apps (Nike Run
+	     removed the feature. The app now works like other GPS running apps (Nike Run
 	     Club, Strava, Runkeeper): the audio session is held ACTIVE for the entire duration
 	     of a run — a continuous coaching session the runner starts and stops deliberately —
 	     rather than being claimed intermittently for one-off alerts. See
